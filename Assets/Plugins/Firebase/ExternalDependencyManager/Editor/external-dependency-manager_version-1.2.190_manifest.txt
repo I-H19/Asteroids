@@ -1,0 +1,13 @@
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.IOSResolver.dll
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.IOSResolver.pdb
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.JarResolver.dll
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.JarResolver.pdb
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.PackageManagerResolver.dll
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.PackageManagerResolver.pdb
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.VersionHandlerImpl.dll
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.VersionHandlerImpl.pdb
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/CHANGELOG.md
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/Google.VersionHandler.dll
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/Google.VersionHandler.pdb
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/LICENSE
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/README.md

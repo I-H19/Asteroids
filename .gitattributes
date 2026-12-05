@@ -1,1 +1,7 @@
 Sites/asteroids-learning/** text eol=lf
+Assets/Plugins/Firebase/**/*.a filter=lfs diff=lfs merge=lfs -text
+Assets/Plugins/Firebase/**/*.so filter=lfs diff=lfs merge=lfs -text
+Assets/Plugins/Firebase/**/*.dll filter=lfs diff=lfs merge=lfs -text
+Assets/Plugins/Firebase/**/*.bundle filter=lfs diff=lfs merge=lfs -text
+Assets/Plugins/Firebase/**/*.srcaar filter=lfs diff=lfs merge=lfs -text
+Assets/Plugins/Firebase/**/*.exe filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,72 @@
+Assets/Editor Default Resources/Firebase/fb_analytics.png
+Assets/Editor Default Resources/Firebase/fb_analytics_dark.png
+Assets/Editor Default Resources/Firebase/fb_auth.png
+Assets/Editor Default Resources/Firebase/fb_auth_dark.png
+Assets/Editor Default Resources/Firebase/fb_cloud_messaging.png
+Assets/Editor Default Resources/Firebase/fb_cloud_messaging_dark.png
+Assets/Editor Default Resources/Firebase/fb_config.png
+Assets/Editor Default Resources/Firebase/fb_config_dark.png
+Assets/Editor Default Resources/Firebase/fb_crashlytics.png
+Assets/Editor Default Resources/Firebase/fb_crashlytics_dark.png
+Assets/Editor Default Resources/Firebase/fb_database.png
+Assets/Editor Default Resources/Firebase/fb_database_dark.png
+Assets/Editor Default Resources/Firebase/fb_functions.png
+Assets/Editor Default Resources/Firebase/fb_functions_dark.png
+Assets/Editor Default Resources/Firebase/fb_storage.png
+Assets/Editor Default Resources/Firebase/fb_storage_dark.png
+Assets/Editor Default Resources/Firebase/firebase_lockup.png
+Assets/Editor Default Resources/Firebase/firebase_lockup_dark.png
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.IOSResolver.dll
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.IOSResolver.pdb
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.JarResolver.dll
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.JarResolver.pdb
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.PackageManagerResolver.dll
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.PackageManagerResolver.pdb
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.VersionHandlerImpl.dll
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/1.2.190/Google.VersionHandlerImpl.pdb
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/CHANGELOG.md
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/Google.VersionHandler.dll
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/Google.VersionHandler.pdb
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/LICENSE
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/README.md
+Assets/Plugins/Firebase/ExternalDependencyManager/Editor/external-dependency-manager_version-1.2.190_manifest.txt
+Assets/Plugins/Firebase/Editor/AnalyticsDependencies.xml
+Assets/Plugins/Firebase/Editor/AppDependencies.xml
+Assets/Plugins/Firebase/Editor/Firebase.Editor.dll
+Assets/Plugins/Firebase/Editor/Firebase.Editor.pdb
+Assets/Plugins/Firebase/Editor/generate_xml_from_google_services_json.exe
+Assets/Plugins/Firebase/Editor/generate_xml_from_google_services_json.py
+Assets/Plugins/Firebase/FirebaseApp/Internal/AssemblyInfo.cs
+Assets/Plugins/Firebase/FirebaseApp/Internal/Firebase.App.Internal.asmdef
+Assets/Plugins/Firebase/FirebaseApp/Internal/FirebaseInterops.cs
+Assets/Plugins/Firebase/FirebaseApp/Internal/HttpHelpers.cs
+Assets/Plugins/Firebase/FirebaseApp/Internal/link.xml
+Assets/Plugins/Firebase/Plugins/Firebase.Analytics.dll
+Assets/Plugins/Firebase/Plugins/Firebase.Analytics.pdb
+Assets/Plugins/Firebase/Plugins/Firebase.App.dll
+Assets/Plugins/Firebase/Plugins/Firebase.App.pdb
+Assets/Plugins/Firebase/Plugins/Firebase.Platform.dll
+Assets/Plugins/Firebase/Plugins/Firebase.Platform.pdb
+Assets/Plugins/Firebase/Plugins/Firebase.TaskExtension.dll
+Assets/Plugins/Firebase/Plugins/Firebase.TaskExtension.pdb
+Assets/Plugins/Firebase/Plugins/Google.MiniJson.dll
+Assets/Plugins/Firebase/Plugins/iOS/Firebase.Analytics.dll
+Assets/Plugins/Firebase/Plugins/iOS/Firebase.Analytics.pdb
+Assets/Plugins/Firebase/Plugins/iOS/Firebase.App.dll
+Assets/Plugins/Firebase/Plugins/iOS/Firebase.App.pdb
+Assets/Plugins/Firebase/Plugins/x86_64/FirebaseCppAnalytics.bundle
+Assets/Plugins/Firebase/Plugins/x86_64/FirebaseCppAnalytics.dll
+Assets/Plugins/Firebase/Plugins/x86_64/FirebaseCppAnalytics.so
+Assets/Plugins/Firebase/Plugins/x86_64/FirebaseCppApp-14_2_0.bundle
+Assets/Plugins/Firebase/Plugins/x86_64/FirebaseCppApp-14_2_0.dll
+Assets/Plugins/Firebase/Plugins/x86_64/FirebaseCppApp-14_2_0.so
+Assets/Plugins/Firebase/m2repository/com/google/firebase/firebase-analytics-unity/14.2.0/firebase-analytics-unity-14.2.0.pom
+Assets/Plugins/Firebase/m2repository/com/google/firebase/firebase-analytics-unity/14.2.0/firebase-analytics-unity-14.2.0.srcaar
+Assets/Plugins/Firebase/m2repository/com/google/firebase/firebase-analytics-unity/maven-metadata.xml
+Assets/Plugins/Firebase/m2repository/com/google/firebase/firebase-app-unity/14.2.0/firebase-app-unity-14.2.0.pom
+Assets/Plugins/Firebase/m2repository/com/google/firebase/firebase-app-unity/14.2.0/firebase-app-unity-14.2.0.srcaar
+Assets/Plugins/Firebase/m2repository/com/google/firebase/firebase-app-unity/maven-metadata.xml
+Assets/Plugins/Firebase/iOS/Firebase/libFirebaseCppAnalytics.xcframework
+Assets/Plugins/Firebase/iOS/Firebase/libFirebaseCppApp.xcframework
+Assets/Plugins/Firebase/tvOS/Firebase/libFirebaseCppAnalytics.xcframework
+Assets/Plugins/Firebase/tvOS/Firebase/libFirebaseCppApp.xcframework
