@@ -1,7 +1,6 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using UnityEngine;
 using VContainer;
 
 namespace Asteroids
@@ -16,6 +15,8 @@ namespace Asteroids
         private UniTask _firingTask;
 
         private CancellationTokenSource _cancellationTokenSource;
+
+        public event Action Fired;
 
         [Inject]
         public void Construct(
@@ -46,20 +47,25 @@ namespace Asteroids
             {
                 return;
             }
-            
+
             if (_cancellationTokenSource == null)
             {
                 _cancellationTokenSource = new();
             }
-            
+
             _firingTask = FiringLoop().Preserve();
             _firingTask.Forget();
-            
         }
 
         public void StopFiring()
         {
             _isFiring = false;
+        }
+
+        public void Dispose()
+        {
+            _cancellationTokenSource?.Cancel();
+            _cancellationTokenSource?.Dispose();
         }
 
         private async UniTask FiringLoop()
@@ -74,15 +80,10 @@ namespace Asteroids
 
                 Bullet bullet = _bulletFactory.Create(_player.transform.position, _player.transform.rotation);
                 _bulletRegistry.Register(bullet);
+                Fired?.Invoke();
 
                 await UniTask.WaitForSeconds(_bulletCooldown, cancellationToken: _cancellationTokenSource.Token);
             }
-        }
-
-        public void Dispose()
-        {
-            _cancellationTokenSource?.Cancel();
-            _cancellationTokenSource?.Dispose();
         }
     }
 }

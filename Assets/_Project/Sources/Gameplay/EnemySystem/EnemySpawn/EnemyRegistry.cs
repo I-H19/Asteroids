@@ -3,13 +3,14 @@ using System.Collections.Generic;
 
 namespace Asteroids
 {
-    public class EnemyRegistry : IDisposable
+    public class EnemyRegistry : IDisposable, IRestartable
     {
         private readonly List<IEnemy> _aliveEnemies = new();
 
         public int AliveCount { get; private set; }
 
         public event Action EnemyKilled;
+        public event Action<IEnemy> EnemyKilledWithInfo;
 
         public void Dispose()
         {
@@ -24,7 +25,7 @@ namespace Asteroids
             AliveCount++;
         }
 
-        public void KillAll()
+        public void Restart()
         {
             foreach (IEnemy enemy in _aliveEnemies)
             {
@@ -61,6 +62,7 @@ namespace Asteroids
             enemy.Kill();
 
             EnemyKilled?.Invoke();
+            EnemyKilledWithInfo?.Invoke(enemy);
         }
     }
 }

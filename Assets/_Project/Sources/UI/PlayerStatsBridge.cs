@@ -17,8 +17,8 @@ namespace Asteroids
 
         public void Init()
         {
-            _gameModel.ChangeMaxCharges(_player.MaxLaserCharges);
             Subscribe();
+            _gameModel.ChangeMaxCharges(_player.MaxLaserCharges);
         }
 
         public void Dispose()

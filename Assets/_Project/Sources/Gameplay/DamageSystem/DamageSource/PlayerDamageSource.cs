@@ -6,48 +6,38 @@ namespace Asteroids
     public class PlayerDamageSource : MonoBehaviour
     {
         private const int RAYCAST_BUFFER_SIZE = 128;
-        private readonly ContactFilter2D _contactFilter = ContactFilter2D.noFilter;
         private readonly RaycastHit2D[] _hits = new RaycastHit2D[RAYCAST_BUFFER_SIZE];
+        private float _damageCount;
+        private int _hitsCount;
 
-        private HitDetectionType _hitDetectionType = HitDetectionType.HitSingle;
-        public float DamageCount { get; private set; }
+
+        private IHitStrategy _hitStrategy;
 
         public event Action TargetDamaged;
 
         public void Damage(IDamageable target)
         {
-            target.TakeDamage(DamageCount);
+            target.TakeDamage(_damageCount);
             TargetDamaged?.Invoke();
         }
 
         public void ChangeDamage(float damage)
         {
-            DamageCount = damage;
+            _damageCount = damage;
         }
 
-        public void ChangeHitType(HitDetectionType hitDetectionType)
+        public void SetHitDetectionStrategy(IHitStrategy hitStrategy)
         {
-            _hitDetectionType = hitDetectionType;
+            _hitStrategy = hitStrategy;
         }
 
         public void Tick()
         {
-            Vector2 origin = transform.position;
-            Vector2 laserDirection = transform.up;
-            Vector2 bulletDirection = transform.forward;
+            _hitsCount = _hitStrategy.DetectHits(transform, _hits);
 
-            if (_hitDetectionType == HitDetectionType.HitAll)
+            for (int i = 0; i < _hitsCount; i++)
             {
-                int hitCount = Physics2D.Raycast(origin, laserDirection, _contactFilter, _hits);
-
-                for (int i = 0; i < hitCount; i++)
-                {
-                    TryDamage(_hits[i]);
-                }
-            }
-            else
-            {
-                TryDamage(Physics2D.Raycast(origin, bulletDirection));
+                TryDamage(_hits[i]);
             }
         }
 

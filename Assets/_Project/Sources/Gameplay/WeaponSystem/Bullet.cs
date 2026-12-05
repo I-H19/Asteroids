@@ -9,6 +9,7 @@ namespace Asteroids
     [RequireComponent(typeof(DirectionalMover))]
     public class Bullet : MonoBehaviour, IPausable
     {
+        private BulletHitStrategy _bulletHitStrategy;
         private PlayerDamageSource _damageSource;
         private bool _isDestroying;
 
@@ -18,9 +19,10 @@ namespace Asteroids
         public event Action<Bullet> Destroyed;
 
         [Inject]
-        public void Construct(ScreenBoundsTracker screenBoundsTracker)
+        public void Construct(ScreenBoundsTracker screenBoundsTracker, BulletHitStrategy bulletHitStrategy)
         {
             _screenBoundsTracker = screenBoundsTracker;
+            _bulletHitStrategy = bulletHitStrategy;
         }
 
         public void Init(DirectionalMoverSettings bulletMoverSettings, float bulletDamage)
@@ -28,6 +30,7 @@ namespace Asteroids
             _mover = GetComponent<DirectionalMover>();
             _damageSource = GetComponent<PlayerDamageSource>();
             _damageSource.ChangeDamage(bulletDamage);
+            _damageSource.SetHitDetectionStrategy(_bulletHitStrategy);
             Rigidbody2D rigidBody = GetComponent<Rigidbody2D>();
 
             _mover.Init(bulletMoverSettings, rigidBody);
