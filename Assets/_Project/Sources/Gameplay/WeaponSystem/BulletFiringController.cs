@@ -16,6 +16,8 @@ namespace Asteroids
 
         private CancellationTokenSource _cancellationTokenSource;
 
+        public event Action Fired;
+
         [Inject]
         public void Construct(
             BulletFactory bulletFactory,
@@ -78,6 +80,7 @@ namespace Asteroids
 
                 Bullet bullet = _bulletFactory.Create(_player.transform.position, _player.transform.rotation);
                 _bulletRegistry.Register(bullet);
+                Fired?.Invoke();
 
                 await UniTask.WaitForSeconds(_bulletCooldown, cancellationToken: _cancellationTokenSource.Token);
             }

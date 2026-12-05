@@ -1,3 +1,4 @@
+using Asteroids.Sources;
 using VContainer;
 using VContainer.Unity;
 
@@ -17,6 +18,8 @@ namespace Asteroids
 
         private UfoFactory _ufoFactory;
 
+        private GameAnalyticsTracker _gameAnalyticsTracker;
+
         [Inject]
         public void Construct(
             PlayerKeyboardController playerKeyboardController,
@@ -26,7 +29,8 @@ namespace Asteroids
             PlayerStatsBridge playerStatsBridge,
             SpawnOptionsTable spawnOptionsTable,
             AsteroidFactory asteroidFactory,
-            EnemySpawnerSettings enemySpawnerSettings)
+            EnemySpawnerSettings enemySpawnerSettings,
+            GameAnalyticsTracker gameAnalyticsTracker)
         {
             _player = player;
             _playerKeyboardController = playerKeyboardController;
@@ -38,15 +42,20 @@ namespace Asteroids
             _spawnOptionsTable = spawnOptionsTable;
             _asteroidFactory = asteroidFactory;
             _enemySpawnerSettings = enemySpawnerSettings;
+
+            _gameAnalyticsTracker = gameAnalyticsTracker;
         }
 
         public void Initialize()
         {
             InitializePlayer();
-            InitializeUI();
-            InitializeGameFlow();
+
+            _playerStatsBridge.Init();
+            _gameplayEventsBridge.Init();
 
             InitializeSpawnOptions();
+
+            _gameAnalyticsTracker.Init();
         }
 
         private void InitializeSpawnOptions()
@@ -56,20 +65,11 @@ namespace Asteroids
             _spawnOptionsTable.AddSpawnOption(new(_enemySpawnerSettings.UfoSpawnChance, _ufoFactory));
         }
 
-        private void InitializeGameFlow()
-        {
-            _gameplayEventsBridge.Init();
-        }
 
         private void InitializePlayer()
         {
             _player.Init();
             _playerKeyboardController.KeyboardSubscribe();
-        }
-
-        private void InitializeUI()
-        {
-            _playerStatsBridge.Init();
         }
     }
 }

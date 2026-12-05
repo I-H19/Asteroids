@@ -45,6 +45,7 @@ namespace Asteroids
         public event Action PositionChanged;
         public event Action SpeedChanged;
         public event Action Unpaused;
+        public event Action LaserUsed;
 
         [Inject]
         public void Construct(
@@ -155,7 +156,10 @@ namespace Asteroids
 
         public void TryLaserShoot()
         {
-            PlayerLaser.TryShoot();
+            if (PlayerLaser.TryShoot())
+            {
+                LaserUsed?.Invoke();
+            }
         }
 
         private void OnDied()

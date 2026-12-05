@@ -1,3 +1,4 @@
+using Asteroids.Sources;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -26,6 +27,7 @@ namespace Asteroids
             RegisterGameplay(builder);
             RegisterGameFlow(builder);
             RegisterFactories(builder);
+            RegisterAnalytics(builder);
 
             builder.Register<LocalSaveLoadProgress>(Lifetime.Singleton).As<ISaveLoadProgress>();
 
@@ -87,6 +89,16 @@ namespace Asteroids
             builder.Register<SpawnOptionsTable>(Lifetime.Singleton);
             builder.Register<BulletHitStrategy>(Lifetime.Singleton);
             builder.Register<LaserHitStrategy>(Lifetime.Singleton);
+
+        }
+
+        private static void RegisterAnalytics(IContainerBuilder builder)
+        {
+            builder.Register<FirebaseAnalyticsSender>(Lifetime.Singleton)
+                .As<IAnalyticsSender>();
+
+            builder.Register<GameAnalyticsData>(Lifetime.Singleton);
+            builder.Register<GameAnalyticsTracker>(Lifetime.Singleton);
         }
 
         private static void RegisterGameFlow(IContainerBuilder builder)

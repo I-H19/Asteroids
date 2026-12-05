@@ -100,14 +100,15 @@ namespace Asteroids
             _firingLoopCancellationTokenSource?.Dispose();
         }
 
-        public void TryShoot()
+        public bool TryShoot()
         {
             if (Time.time <= _nextShootTime || TotalAmmo == 0 || _isShooting)
             {
-                return;
+                return false;
             }
 
             FireOperation().Forget();
+            return true;
         }
 
         public void ResetParameters()

@@ -10,6 +10,7 @@ namespace Asteroids
         public int AliveCount { get; private set; }
 
         public event Action EnemyKilled;
+        public event Action<IEnemy> EnemyKilledWithInfo;
 
         public void Dispose()
         {
@@ -61,6 +62,7 @@ namespace Asteroids
             enemy.Kill();
 
             EnemyKilled?.Invoke();
+            EnemyKilledWithInfo?.Invoke(enemy);
         }
     }
 }
