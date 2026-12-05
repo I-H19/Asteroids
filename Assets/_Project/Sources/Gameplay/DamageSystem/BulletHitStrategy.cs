@@ -6,7 +6,8 @@ namespace Asteroids
     {
         public int DetectHits(Transform transform, RaycastHit2D[] hits)
         {
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, transform.up);
+            Vector2 direction = transform.forward;
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, direction);
 
             if (!hit)
             {
