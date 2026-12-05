@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Asteroids
 {
-    public class BulletRegistry
+    public class BulletRegistry : IRestartable
     {
         private readonly List<Bullet> _activeBullets = new();
 
@@ -26,7 +26,7 @@ namespace Asteroids
             }
         }
 
-        public void ClearAll()
+        public void Restart()
         {
             Bullet[] bullets = _activeBullets.ToArray();
             _activeBullets.Clear();

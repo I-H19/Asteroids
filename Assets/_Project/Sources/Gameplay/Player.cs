@@ -9,7 +9,7 @@ namespace Asteroids
     [RequireComponent(typeof(DirectionalRotator))]
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(PlayerLife))]
-    public class Player : MonoBehaviour, ISceneFixedTickable, IPausable
+    public class Player : MonoBehaviour, ISceneFixedTickable, IPausable, IRestartable
     {
         [field: SerializeField]
         private Laser PlayerLaser { get; set; }
@@ -19,6 +19,7 @@ namespace Asteroids
 
         private DirectionalRotator _directionalRotator;
         private InertialMover _inertialMover;
+        private LaserHitStrategy _laserHitStrategy;
         private PlayerLife _life;
         private float _maxHealth;
         private PlayerCombatSettings _playerCombatSettings;
@@ -40,17 +41,19 @@ namespace Asteroids
         public event Action Died;
         public event Action LaserAmmoChanged;
         public event Action LaserCooldownChanged;
+        public event Action Paused;
         public event Action PositionChanged;
         public event Action SpeedChanged;
-        public event Action Paused;
         public event Action Unpaused;
 
         [Inject]
         public void Construct(
             PlayerCombatSettings combatSettings,
             PlayerMovementSettings movementSettings,
-            ScreenBoundsTracker boundsTracker)
+            ScreenBoundsTracker boundsTracker,
+            LaserHitStrategy laserHitStrategy)
         {
+            _laserHitStrategy = laserHitStrategy;
             _maxHealth = combatSettings.MaxHealth;
             _playerCombatSettings = combatSettings;
             _playerMovementSettings = movementSettings;
@@ -84,7 +87,7 @@ namespace Asteroids
             PlayerLaser.AmmoChanged += OnLaserAmmoChanged;
             PlayerLaser.LaserCooldownChanged += OnLaserCooldownChanged;
 
-            PlayerLaser.Init(this, PlayerLaserVisual, _playerCombatSettings);
+            PlayerLaser.Init(this, PlayerLaserVisual, _playerCombatSettings, _laserHitStrategy);
         }
 
         private void OnDestroy()
@@ -111,16 +114,8 @@ namespace Asteroids
             Unpaused?.Invoke();
         }
 
-        public void FixedTick()
-        {
-            _inertialMover.Move();
-            _directionalRotator.Rotate();
-            _playerTeleporter.FixedTick();
-            PlayerLaser.FixedTick();
-        }
-        
 
-        public void ResetPlayer()
+        public void Restart()
         {
             _life.RestoreHealth();
 
@@ -128,6 +123,14 @@ namespace Asteroids
             _rigidbody.rotation = 0;
 
             PlayerLaser.ResetParameters();
+        }
+
+        public void FixedTick()
+        {
+            _inertialMover.Move();
+            _directionalRotator.Rotate();
+            _playerTeleporter.FixedTick();
+            PlayerLaser.FixedTick();
         }
 
         public void SetAccelerating(bool isAccelerating)

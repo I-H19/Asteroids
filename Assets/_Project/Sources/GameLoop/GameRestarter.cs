@@ -1,45 +1,38 @@
 using System;
+using System.Collections.Generic;
 using VContainer;
 
 namespace Asteroids
 {
     public class GameRestarter : IDisposable
     {
-        private EnemyRegistry _enemiesRegistry;
-        private BulletRegistry _bulletRegistry;
+        private IEnumerable<IRestartable> _restartables;
 
-        private GameOverView _gameOverView;
+        private GamePresenter _gamePresenter;
         private GamePause _gamePause;
-        private Player _player;
         public event Action Restarted;
 
         [Inject]
-        public void Construct(
-            EnemyRegistry enemiesRegistry,
-            BulletRegistry bulletRegistry,
-            GamePause gamePause,
-            Player player,
-            GameView gameView)
+        public void Construct(IEnumerable<IRestartable> restartables, GamePause gamePause, GamePresenter gamePresenter)
         {
             _gamePause = gamePause;
-            _enemiesRegistry = enemiesRegistry;
-            _bulletRegistry = bulletRegistry;
-            _player = player;
+            _restartables = restartables;
 
-            _gameOverView = gameView.GameOverView;
-            _gameOverView.RestartButtonClicked += OnRestartButtonClicked;
+            _gamePresenter = gamePresenter;
+            _gamePresenter.RestartButtonClicked += OnRestartButtonClicked;
         }
 
         public void Dispose()
         {
-            _gameOverView.RestartButtonClicked -= OnRestartButtonClicked;
+            _gamePresenter.RestartButtonClicked -= OnRestartButtonClicked;
         }
 
         private void OnRestartButtonClicked()
         {
-            _bulletRegistry.ClearAll();
-            _enemiesRegistry.KillAll();
-            _player.ResetPlayer();
+            foreach (IRestartable restartable in _restartables)
+            {
+                restartable.Restart();
+            }
 
             Restarted?.Invoke();
 

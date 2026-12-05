@@ -12,7 +12,7 @@ namespace Asteroids
 
         [field: SerializeField]
         public TextMeshProUGUI PlayedGamesCount { get; private set; }
-        
+
         [field: SerializeField]
         public Image GameRestartPanel { get; private set; }
 
@@ -36,11 +36,6 @@ namespace Asteroids
             GameRestartPanel.gameObject.SetActive(panelEnabled);
         }
 
-        private void OnRestartButtonClicked()
-        {
-            RestartButtonClicked?.Invoke();
-        }
-        
         public void ChangeRecordScore(int score)
         {
             RecordScore.text = $"Best score: {score}";
@@ -49,6 +44,11 @@ namespace Asteroids
         public void ChangePlayedGamesCount(int count)
         {
             PlayedGamesCount.text = $"Games Count: {count}";
+        }
+
+        private void OnRestartButtonClicked()
+        {
+            RestartButtonClicked?.Invoke();
         }
     }
 }

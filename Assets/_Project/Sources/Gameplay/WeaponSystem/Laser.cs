@@ -8,13 +8,10 @@ namespace Asteroids
     [RequireComponent(typeof(PlayerDamageSource))]
     public class Laser : MonoBehaviour
     {
-        public event Action AmmoChanged;
-        public event Action LaserCooldownChanged;
+        private PlayerDamageSource _damageSource;
 
         private CancellationTokenSource _firingLoopCancellationTokenSource;
-
-        private PlayerDamageSource _damageSource;
-        private Player _player;
+        private UniTask _firingLoopOperation;
 
         private bool _isShooting;
         private LaserVisual _laserVisual;
@@ -22,14 +19,14 @@ namespace Asteroids
         private float _nextShootTime;
 
         private float _operatingTime;
+        private Player _player;
 
         private float _reloadingChargeTime;
-        private float _tunedShootingCooldown;
         private float _shootingCooldown;
 
         private int _startCharges;
         private int _totalAmmo;
-        private UniTask _firingLoopOperation;
+        private float _tunedShootingCooldown;
 
         public int MaxChargesNumber { get; private set; }
         public float ReloadingTime { get; private set; }
@@ -54,12 +51,19 @@ namespace Asteroids
             }
         }
 
-        public void Init(Player player, LaserVisual laserVisual, PlayerCombatSettings combatSettings)
+        public event Action AmmoChanged;
+        public event Action LaserCooldownChanged;
+
+        public void Init(
+            Player player,
+            LaserVisual laserVisual,
+            PlayerCombatSettings combatSettings,
+            LaserHitStrategy laserHitStrategy)
         {
             _damageSource = GetComponent<PlayerDamageSource>();
 
             _damageSource.ChangeDamage(combatSettings.LaserDamage);
-            _damageSource.ChangeHitType(HitDetectionType.HitAll);
+            _damageSource.SetHitDetectionStrategy(laserHitStrategy);
 
 
             MaxChargesNumber = combatSettings.MaxLaserCharge;
@@ -82,6 +86,42 @@ namespace Asteroids
 
             ConfigureLaserParameters();
             StartFiringLoop();
+        }
+
+        private void OnDestroy()
+        {
+            if (_player != null)
+            {
+                _player.Paused -= StopFiringLoop;
+                _player.Unpaused -= StartFiringLoop;
+            }
+
+            _firingLoopCancellationTokenSource?.Cancel();
+            _firingLoopCancellationTokenSource?.Dispose();
+        }
+
+        public void TryShoot()
+        {
+            if (Time.time <= _nextShootTime || TotalAmmo == 0 || _isShooting)
+            {
+                return;
+            }
+
+            FireOperation().Forget();
+        }
+
+        public void ResetParameters()
+        {
+            StopFiringLoop();
+            ConfigureLaserParameters();
+        }
+
+        public void FixedTick()
+        {
+            if (_isShooting)
+            {
+                _damageSource.Tick();
+            }
         }
 
         private void StartFiringLoop()
@@ -110,47 +150,11 @@ namespace Asteroids
             }
         }
 
-        public void TryShoot()
-        {
-            if (Time.time <= _nextShootTime || TotalAmmo == 0 || _isShooting)
-            {
-                return;
-            }
-
-            FireOperation().Forget();
-        }
-
-        public void ResetParameters()
-        {
-            StopFiringLoop();
-            ConfigureLaserParameters();
-        }
-
         private void ConfigureLaserParameters()
         {
             TotalAmmo = _startCharges;
             _nextShootTime = Time.time;
             _nextChargeTime = Time.time;
-        }
-
-        private void OnDestroy()
-        {
-            if (_player != null)
-            {
-                _player.Paused -= StopFiringLoop;
-                _player.Unpaused -= StartFiringLoop;
-            }
-
-            _firingLoopCancellationTokenSource?.Cancel();
-            _firingLoopCancellationTokenSource?.Dispose();
-        }
-
-        public void FixedTick()
-        {
-            if (_isShooting)
-            {
-                _damageSource.Tick();
-            }
         }
 
         private void HandleReloadingTime()

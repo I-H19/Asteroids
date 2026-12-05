@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 using VContainer;
 
 namespace Asteroids
@@ -11,10 +12,15 @@ namespace Asteroids
         private GameOverView _gameOverView;
         private bool _isScoreDirty = true;
         private bool _isStatsDirty = true;
+        private readonly StringBuilder _hudBuilder = new();
+        private PlayerStats _playerStats;
+        public event Action RestartButtonClicked;
+
 
         [Inject]
-        public void Construct(GameModel gameModel, GameView gameView)
+        public void Construct(GameModel gameModel, GameView gameView, PlayerStats playerStats)
         {
+            _playerStats = playerStats;
             _gameModel = gameModel;
             _playerHudView = gameView.PlayerHudView;
             _scoreView = gameView.ScoreView;
@@ -38,7 +44,16 @@ namespace Asteroids
 
             if (_isStatsDirty)
             {
-                _playerHudView.ChangeHUDStats(_gameModel.PlayerStats);
+                _hudBuilder.Clear();
+
+                _hudBuilder.AppendLine($"Coords: {_playerStats.PlayerPosition}");
+                _hudBuilder.AppendLine($"Angle: {_playerStats.Angle}");
+                _hudBuilder.AppendLine($"Speed: {_playerStats.Speed}");
+                _hudBuilder.AppendLine($"LaserAmmo: {_playerStats.TotalAmmo}/{_playerStats.MaxChargesNumber}");
+                _hudBuilder.AppendLine($"LaserReloadTime: {_playerStats.ReloadingTime}");
+                _hudBuilder.AppendLine($"LaserCooldown: {_playerStats.ShootingCooldown}");
+                _playerHudView.ChangeHUDStats(_hudBuilder.ToString());
+
                 _isStatsDirty = false;
             }
         }
@@ -64,6 +79,7 @@ namespace Asteroids
         private void OnRestartButtonClicked()
         {
             DeactivateRestartPanel();
+            RestartButtonClicked?.Invoke();
         }
 
         private void OnScoreChanged()
@@ -80,7 +96,7 @@ namespace Asteroids
         {
             _gameOverView.ChangeRecordScore(_gameModel.BestScore);
             _gameOverView.ChangePlayedGamesCount(_gameModel.PlayedGamesCount);
-            
+
             _gameOverView.SetRestartPanelEnabled(true);
         }
 

@@ -5,7 +5,7 @@ namespace Asteroids
     [Serializable]
     public class SaveData
     {
-        public int BestScore = 0;
-        public int PlayedGamesCount = 0;
+        public int BestScore;
+        public int PlayedGamesCount;
     }
 }
