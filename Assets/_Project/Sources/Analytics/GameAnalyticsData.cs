@@ -1,7 +1,7 @@
 ﻿using System;
 using VContainer;
 
-namespace Asteroids.Sources
+namespace Asteroids
 {
     public class GameAnalyticsData : IDisposable
     {

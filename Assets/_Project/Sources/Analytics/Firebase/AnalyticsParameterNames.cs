@@ -1,4 +1,4 @@
-﻿namespace Asteroids.Sources
+﻿namespace Asteroids
 {
     public static class AnalyticsParameterNames
     {

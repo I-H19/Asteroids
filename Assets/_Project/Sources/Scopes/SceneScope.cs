@@ -1,4 +1,3 @@
-using Asteroids.Sources;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;

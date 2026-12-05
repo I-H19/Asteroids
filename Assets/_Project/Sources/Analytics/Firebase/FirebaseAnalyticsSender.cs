@@ -1,6 +1,6 @@
 ﻿using Firebase.Analytics;
 
-namespace Asteroids.Sources
+namespace Asteroids
 {
     public class FirebaseAnalyticsSender : IAnalyticsSender
     {
