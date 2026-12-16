@@ -14,11 +14,11 @@ namespace Asteroids
         [Inject]
         public void Construct(
             IObjectResolver resolver,
-            PrefabHolder prefabHolder,
+            WeaponPrefabProvider prefabProvider,
             PlayerCombatSettings playerCombatSettings)
         {
             _resolver = resolver;
-            _bulletPrefab = prefabHolder.BulletPrefab;
+            _bulletPrefab = prefabProvider.BulletPrefab;
             _bulletMoverSettings = playerCombatSettings.BulletMoverSettings;
             _bulletDamage = playerCombatSettings.BulletDamage;
         }
