@@ -14,12 +14,12 @@ namespace Asteroids
         [Inject]
         public void Construct(
             IObjectResolver resolver,
-            PrefabHolder prefabHolder,
+            EnemyPrefabProvider prefabProvider,
             EnemyCombatSettings enemyCombatSettings,
             EnemyMovingSettings enemyMovingSettings)
         {
             _resolver = resolver;
-            _enemyPrefab = prefabHolder.UfoPrefab;
+            _enemyPrefab = prefabProvider.UfoPrefab;
             _enemyMovingSettings = enemyMovingSettings;
             _enemyCombatSettings = enemyCombatSettings;
         }

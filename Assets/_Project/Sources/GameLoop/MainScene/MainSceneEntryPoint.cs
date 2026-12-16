@@ -3,7 +3,7 @@ using VContainer.Unity;
 
 namespace Asteroids
 {
-    public class SceneEntryPoint : IInitializable
+    public class MainSceneEntryPoint : IInitializable
     {
         private AsteroidFactory _asteroidFactory;
         private EnemySpawnerSettings _enemySpawnerSettings;

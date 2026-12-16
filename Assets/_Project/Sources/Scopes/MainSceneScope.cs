@@ -4,7 +4,7 @@ using VContainer.Unity;
 
 namespace Asteroids
 {
-    public class SceneScope : LifetimeScope
+    public class MainSceneScope : LifetimeScope
     {
         [Header("Core")] [SerializeField] private Camera _camera;
 
@@ -12,25 +12,35 @@ namespace Asteroids
 
         [SerializeField] private PlayerCombatSettings _playerCombatSettings;
 
-        [Header("Gameplay")] [SerializeField] private PrefabHolder _prefabHolder;
-
         [SerializeField] private EnemySpawnerSettings _enemySpawnerSettings;
         [SerializeField] private EnemyMovingSettings _enemyMovingSettings;
         [SerializeField] private EnemyCombatSettings _enemyCombatSettings;
 
         protected override void Configure(IContainerBuilder builder)
         {
+            UIPrefabProvider uiPrefabProvider = Parent.Container.Resolve<UIPrefabProvider>();
+            PlayerPrefabProvider playerPrefabProvider = Parent.Container.Resolve<PlayerPrefabProvider>();
+
+            RegisterAnalytics(builder);
             RegisterEntryPoints(builder);
             RegisterCore(builder);
-            RegisterPlayer(builder);
+            RegisterPlayer(builder, playerPrefabProvider);
             RegisterGameplay(builder);
             RegisterGameFlow(builder);
             RegisterFactories(builder);
-            RegisterAnalytics(builder);
+            RegisterUI(builder, uiPrefabProvider);
+        }
 
-            builder.Register<LocalSaveLoadProgress>(Lifetime.Singleton).As<ISaveLoadProgress>();
+        private static void RegisterAnalytics(IContainerBuilder builder)
+        {
+            builder.Register<GameAnalyticsData>(Lifetime.Singleton);
+            builder.Register<GameAnalyticsTracker>(Lifetime.Singleton);
+        }
 
-            builder.RegisterComponentInNewPrefab(_prefabHolder.GameViewPrefab, Lifetime.Singleton);
+        private void RegisterUI(IContainerBuilder builder, UIPrefabProvider prefabProvider)
+        {
+            builder.RegisterComponentInNewPrefab(prefabProvider.GameViewPrefab, Lifetime.Singleton);
+
             builder.Register<GamePresenter>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<GameModel>(Lifetime.Singleton);
             builder.Register<GameplayEventsBridge>(Lifetime.Singleton);
@@ -40,7 +50,7 @@ namespace Asteroids
 
         private static void RegisterEntryPoints(IContainerBuilder builder)
         {
-            builder.RegisterEntryPoint<SceneEntryPoint>();
+            builder.RegisterEntryPoint<MainSceneEntryPoint>();
         }
 
         private void RegisterCore(IContainerBuilder builder)
@@ -52,9 +62,9 @@ namespace Asteroids
             builder.Register<KeyboardMonitor>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
         }
 
-        private void RegisterPlayer(IContainerBuilder builder)
+        private void RegisterPlayer(IContainerBuilder builder, PlayerPrefabProvider prefabProvider)
         {
-            builder.RegisterComponentInNewPrefab(_prefabHolder.PlayerRoot, Lifetime.Singleton)
+            builder.RegisterComponentInNewPrefab(prefabProvider.PlayerPrefab, Lifetime.Singleton)
                 .AsSelf()
                 .AsImplementedInterfaces();
 
@@ -75,7 +85,6 @@ namespace Asteroids
 
         private void RegisterGameplay(IContainerBuilder builder)
         {
-            builder.RegisterComponent(_prefabHolder);
             builder.RegisterComponent(_enemySpawnerSettings);
             builder.RegisterComponent(_enemyMovingSettings);
             builder.RegisterComponent(_enemyCombatSettings);
@@ -88,17 +97,8 @@ namespace Asteroids
             builder.Register<SpawnOptionsTable>(Lifetime.Singleton);
             builder.Register<BulletHitStrategy>(Lifetime.Singleton);
             builder.Register<LaserHitStrategy>(Lifetime.Singleton);
-
         }
 
-        private static void RegisterAnalytics(IContainerBuilder builder)
-        {
-            builder.Register<FirebaseAnalyticsSender>(Lifetime.Singleton)
-                .As<IAnalyticsSender>();
-
-            builder.Register<GameAnalyticsData>(Lifetime.Singleton);
-            builder.Register<GameAnalyticsTracker>(Lifetime.Singleton);
-        }
 
         private static void RegisterGameFlow(IContainerBuilder builder)
         {
