@@ -14,18 +14,22 @@ namespace Asteroids
         private bool _isStatsDirty = true;
         private readonly StringBuilder _hudBuilder = new();
         private PlayerStats _playerStats;
-        public event Action RestartButtonClicked;
-
+        private GameRestarter _gameRestarter;
+        
 
         [Inject]
-        public void Construct(GameModel gameModel, GameView gameView, PlayerStats playerStats)
+        public void Construct(
+            GameModel gameModel,
+            GameView gameView,
+            PlayerStats playerStats,
+            GameRestarter gameRestarter)
         {
             _playerStats = playerStats;
             _gameModel = gameModel;
             _playerHudView = gameView.PlayerHudView;
             _scoreView = gameView.ScoreView;
             _gameOverView = gameView.GameOverView;
-
+            _gameRestarter = gameRestarter;    
             Subscribe();
         }
 
@@ -60,6 +64,7 @@ namespace Asteroids
 
         private void Subscribe()
         {
+            _gameRestarter.Restarted += DeactivateRestartPanel;
             _gameModel.ScoreChanged += OnScoreChanged;
             _gameModel.StatsChanged += OnStatsChanged;
 
@@ -69,6 +74,8 @@ namespace Asteroids
 
         private void Unsubscribe()
         {
+            _gameRestarter.Restarted -= DeactivateRestartPanel;
+
             _gameModel.ScoreChanged -= OnScoreChanged;
             _gameModel.StatsChanged -= OnStatsChanged;
 
@@ -78,8 +85,7 @@ namespace Asteroids
 
         private void OnRestartButtonClicked()
         {
-            DeactivateRestartPanel();
-            RestartButtonClicked?.Invoke();
+            _gameRestarter.Restart();
         }
 
         private void OnScoreChanged()

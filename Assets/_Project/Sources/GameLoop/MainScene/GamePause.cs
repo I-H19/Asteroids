@@ -1,17 +1,27 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using VContainer;
 
 namespace Asteroids
 {
-    public class GamePause
+    public class GamePause : IDisposable
     {
         private IEnumerable _pausables;
+        private GameRestarter _gameRestarter;
 
         [Inject]
-        public void Construct(IEnumerable<IPausable> pausables)
+        public void Construct(IEnumerable<IPausable> pausables, GameRestarter gameRestarter)
         {
             _pausables = pausables;
+            _gameRestarter = gameRestarter;
+
+            _gameRestarter.Restarted += OnRestart;
+        }
+
+        private void OnRestart()
+        {
+            SetPause(false);
         }
 
 
@@ -31,6 +41,11 @@ namespace Asteroids
                     pausable.Unpause();
                 }
             }
+        }
+
+        public void Dispose()
+        {
+            _gameRestarter.Restarted -= OnRestart;
         }
     }
 }

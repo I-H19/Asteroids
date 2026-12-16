@@ -4,30 +4,18 @@ using VContainer;
 
 namespace Asteroids
 {
-    public class GameRestarter : IDisposable
+    public class GameRestarter
     {
         private IEnumerable<IRestartable> _restartables;
-
-        private GamePresenter _gamePresenter;
-        private GamePause _gamePause;
         public event Action Restarted;
 
         [Inject]
-        public void Construct(IEnumerable<IRestartable> restartables, GamePause gamePause, GamePresenter gamePresenter)
+        public void Construct(IEnumerable<IRestartable> restartables)
         {
-            _gamePause = gamePause;
             _restartables = restartables;
-
-            _gamePresenter = gamePresenter;
-            _gamePresenter.RestartButtonClicked += OnRestartButtonClicked;
         }
 
-        public void Dispose()
-        {
-            _gamePresenter.RestartButtonClicked -= OnRestartButtonClicked;
-        }
-
-        private void OnRestartButtonClicked()
+        public void Restart()
         {
             foreach (IRestartable restartable in _restartables)
             {
@@ -35,8 +23,6 @@ namespace Asteroids
             }
 
             Restarted?.Invoke();
-
-            _gamePause.SetPause(false);
         }
     }
 }
