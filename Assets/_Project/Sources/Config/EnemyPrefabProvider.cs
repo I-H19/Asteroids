@@ -32,7 +32,8 @@ namespace Asteroids
                 : throw new InvalidOperationException($"No {nameof(Asteroid)} on {AssetNames.ASTEROID}");
             AsteroidFragmentPrefab = fragment.TryGetComponent(out AsteroidFragment asteroidFragmentPrefabComponent)
                 ? asteroidFragmentPrefabComponent
-                : throw new InvalidOperationException($"No {nameof(AsteroidFragment)} on {AssetNames.ASTEROID_FRAGMENT}");
+                : throw new InvalidOperationException(
+                    $"No {nameof(AsteroidFragment)} on {AssetNames.ASTEROID_FRAGMENT}");
             UfoPrefab = ufo.TryGetComponent(out Ufo ufoPrefabComponent)
                 ? ufoPrefabComponent
                 : throw new InvalidOperationException($"No {nameof(Ufo)} on {AssetNames.UFO}");

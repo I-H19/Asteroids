@@ -11,6 +11,15 @@ namespace Asteroids
         private Player _player;
         private GameAnalyticsData _gameAnalyticsData;
 
+        public void Init()
+        {
+            _gameRestarter.Restarted += _sender.SendStartGameEvent;
+            _gameFinisher.Finished += OnEndGameEvent;
+            _player.LaserUsed += _sender.SendLaserUseEvent;
+
+            _sender.SendStartGameEvent();
+        }
+
 
         [Inject]
         private void Construct(
@@ -27,13 +36,11 @@ namespace Asteroids
             _gameAnalyticsData = gameAnalyticsData;
         }
 
-        public void Init()
+        public void Dispose()
         {
-            _gameRestarter.Restarted += _sender.SendStartGameEvent;
-            _gameFinisher.Finished += OnEndGameEvent;
-            _player.LaserUsed += _sender.SendLaserUseEvent;
-
-            _sender.SendStartGameEvent();
+            _gameRestarter.Restarted -= _sender.SendStartGameEvent;
+            _gameFinisher.Finished -= OnEndGameEvent;
+            _player.LaserUsed -= _sender.SendLaserUseEvent;
         }
 
         private void OnEndGameEvent()
@@ -43,13 +50,6 @@ namespace Asteroids
                 _gameAnalyticsData.LaserUses,
                 _gameAnalyticsData.AsteroidsDestroyed,
                 _gameAnalyticsData.UfosDestroyed);
-        }
-
-        public void Dispose()
-        {
-            _gameRestarter.Restarted -= _sender.SendStartGameEvent;
-            _gameFinisher.Finished -= OnEndGameEvent;
-            _player.LaserUsed -= _sender.SendLaserUseEvent;
         }
     }
 }

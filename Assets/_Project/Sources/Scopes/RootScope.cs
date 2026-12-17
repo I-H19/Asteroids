@@ -20,6 +20,5 @@ namespace Asteroids
             builder.Register<WeaponPrefabProvider>(Lifetime.Singleton).As<IPrefabProvider>().AsSelf();
             builder.Register<UIPrefabProvider>(Lifetime.Singleton).As<IPrefabProvider>().AsSelf();
         }
-        
     }
 }

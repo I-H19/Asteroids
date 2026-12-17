@@ -9,14 +9,18 @@ namespace Asteroids
         private EnemyRegistry _enemyRegistry;
         private BulletFiringController _bulletFiringController;
         private GameRestarter _gameRestarter;
-        public int ShotsFired { get; private set; } = 0;
-        public int LaserUses { get; private set; } = 0;
-        public int AsteroidsDestroyed { get; private set; } = 0;
-        public int UfosDestroyed { get; private set; } = 0;
+        public int ShotsFired { get; private set; }
+        public int LaserUses { get; private set; }
+        public int AsteroidsDestroyed { get; private set; }
+        public int UfosDestroyed { get; private set; }
 
 
         [Inject]
-        private void Construct(Player player, BulletFiringController bulletFiringController, EnemyRegistry enemyRegistry, GameRestarter gameRestarter)
+        private void Construct(
+            Player player,
+            BulletFiringController bulletFiringController,
+            EnemyRegistry enemyRegistry,
+            GameRestarter gameRestarter)
         {
             _bulletFiringController = bulletFiringController;
             _enemyRegistry = enemyRegistry;
@@ -29,23 +33,11 @@ namespace Asteroids
             _gameRestarter.Restarted += Reset;
         }
 
-        private void OnEnemyKilled(IEnemy enemy)
-        {
-            if (enemy is Asteroid or AsteroidFragment)
-            {
-                AsteroidsDestroyed++;
-            }
-
-            if (enemy is Ufo)
-            {
-                UfosDestroyed++;
-            }
-        }
-
         public void IncreaseShotsFired()
         {
             ShotsFired++;
         }
+
         public void IncreaseLaserUses()
         {
             LaserUses++;
@@ -66,6 +58,19 @@ namespace Asteroids
             _bulletFiringController.Fired -= IncreaseShotsFired;
             _enemyRegistry.EnemyKilledWithInfo -= OnEnemyKilled;
             _gameRestarter.Restarted -= Reset;
+        }
+
+        private void OnEnemyKilled(IEnemy enemy)
+        {
+            if (enemy is Asteroid or AsteroidFragment)
+            {
+                AsteroidsDestroyed++;
+            }
+
+            if (enemy is Ufo)
+            {
+                UfosDestroyed++;
+            }
         }
     }
 }

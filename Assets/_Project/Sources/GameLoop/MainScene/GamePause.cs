@@ -19,11 +19,6 @@ namespace Asteroids
             _gameRestarter.Restarted += OnRestart;
         }
 
-        private void OnRestart()
-        {
-            SetPause(false);
-        }
-
 
         public void SetPause(bool pause)
         {
@@ -46,6 +41,11 @@ namespace Asteroids
         public void Dispose()
         {
             _gameRestarter.Restarted -= OnRestart;
+        }
+
+        private void OnRestart()
+        {
+            SetPause(false);
         }
     }
 }

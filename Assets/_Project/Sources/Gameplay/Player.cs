@@ -41,11 +41,11 @@ namespace Asteroids
         public event Action Died;
         public event Action LaserAmmoChanged;
         public event Action LaserCooldownChanged;
+        public event Action LaserUsed;
         public event Action Paused;
         public event Action PositionChanged;
         public event Action SpeedChanged;
         public event Action Unpaused;
-        public event Action LaserUsed;
 
         [Inject]
         public void Construct(

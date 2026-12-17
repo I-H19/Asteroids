@@ -20,7 +20,7 @@ namespace Asteroids
 
         public async UniTask LoadAsync(CancellationToken cancellationToken)
         {
-            GameObject prefab = await _loader.LoadAssetAsync<GameObject>(AssetNames.BULLET, cancellationToken );
+            GameObject prefab = await _loader.LoadAssetAsync<GameObject>(AssetNames.BULLET, cancellationToken);
             BulletPrefab = prefab.TryGetComponent(out Bullet bulletPrefabComponent)
                 ? bulletPrefabComponent
                 : throw new InvalidOperationException($"No {nameof(Bullet)} on {AssetNames.BULLET}");

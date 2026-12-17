@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
@@ -11,24 +12,25 @@ namespace Asteroids
         private readonly Dictionary<string, AsyncOperationHandle> _handles = new();
 
         public async UniTask<T> LoadAssetAsync<T>(string assetName, CancellationToken cancellationToken)
-            where T : UnityEngine.Object
+            where T : Object
         {
             AsyncOperationHandle<T> handle = Addressables.LoadAssetAsync<T>(assetName);
 
             try
             {
                 T asset = await handle.WithCancellation(cancellationToken);
-                
-                
+
+
                 _handles.Add(assetName, handle);
                 return asset;
             }
-            catch 
+            catch
             {
                 if (handle.IsValid())
                 {
                     Addressables.Release(handle);
                 }
+
                 throw;
             }
         }
