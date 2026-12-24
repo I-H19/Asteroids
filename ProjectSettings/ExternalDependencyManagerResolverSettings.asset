@@ -74,7 +74,7 @@ MonoBehaviour:
     enabled:
       value: 1
     cleanUpPromptEnabled:
-      value: 1
+      value: 0
     renameToCanonicalFilenames:
       value: 0
     renameToDisableFilesEnabled:
