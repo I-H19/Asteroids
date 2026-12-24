@@ -1,14 +1,25 @@
 using System;
 using UnityEngine;
+using VContainer;
 
 namespace Asteroids
 {
-    [RequireComponent(typeof(AsteroidBase))]
+    [RequireComponent(typeof(AsteroidBase), typeof(EnemyDamageSource))]
     public class AsteroidFragment : MonoBehaviour, IEnemy
     {
         private AsteroidBase _asteroidBase;
+        private EnemyDamageSource _enemyDamageSource;
+        private EnemyRegistry _enemyRegistry;
 
         private Asteroid _parentAsteroid;
+
+        [Inject]
+        public void Construct(EnemyRegistry enemyRegistry)
+        {
+            _enemyRegistry = enemyRegistry;
+            _enemyDamageSource = GetComponent<EnemyDamageSource>();
+            _enemyDamageSource.Damaged += OnDamaged;
+        }
 
         public void Init(DirectionalMoverSettings moverSettings, float damageCount)
         {
@@ -20,6 +31,8 @@ namespace Asteroids
 
         private void OnDestroy()
         {
+            _enemyDamageSource.Damaged -= OnDamaged;
+
             if (_asteroidBase != null)
             {
                 _asteroidBase.Died -= OnDied;
@@ -49,6 +62,12 @@ namespace Asteroids
         public void SetParent(Asteroid parentAsteroid)
         {
             _parentAsteroid = parentAsteroid;
+        }
+
+        private void OnDamaged()
+        {
+            _enemyRegistry.UnregisterEnemy(this);
+            Kill();
         }
 
         private void OnDied()

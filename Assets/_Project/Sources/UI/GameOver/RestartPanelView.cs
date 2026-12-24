@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace Asteroids
 {
-    public class GameOverView : MonoBehaviour
+    public class RestartPanelView : MonoBehaviour
     {
         [field: SerializeField]
         public TextMeshProUGUI RecordScore { get; private set; }
@@ -31,7 +31,7 @@ namespace Asteroids
             RestartButton.onClick.RemoveListener(OnRestartButtonClicked);
         }
 
-        public void SetRestartPanelEnabled(bool panelEnabled)
+        public void SetEnabled(bool panelEnabled)
         {
             GameRestartPanel.gameObject.SetActive(panelEnabled);
         }

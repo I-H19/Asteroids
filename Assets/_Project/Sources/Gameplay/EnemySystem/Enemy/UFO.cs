@@ -15,7 +15,9 @@ namespace Asteroids
     {
         private DirectionalMover _directionalMover;
         private EnemyCombatSettings _enemyCombatSettings;
+        private EnemyDamageSource _enemyDamageSource;
         private EnemyLife _enemyLife;
+        private EnemyRegistry _enemyRegistry;
         private LookAtRotator _lookAtRotator;
         private DirectionalMoverSettings _moverSettings;
         private Player _player;
@@ -26,11 +28,15 @@ namespace Asteroids
         public void Construct(
             EnemyCombatSettings enemyCombatSettings,
             ScreenBoundsTracker screenBoundsTracker,
-            Player player)
+            Player player,
+            EnemyRegistry enemyRegistry)
         {
             _screenBoundsTracker = screenBoundsTracker;
             _enemyCombatSettings = enemyCombatSettings;
             _player = player;
+            _enemyRegistry = enemyRegistry;
+            _enemyDamageSource = GetComponent<EnemyDamageSource>();
+            _enemyDamageSource.Damaged += OnDamaged;
         }
 
         public void Init(DirectionalMoverSettings moverSettings, float damageCount)
@@ -48,8 +54,7 @@ namespace Asteroids
             _directionalMover.Init(_moverSettings, _rigidbody2D);
             _directionalMover.EnableMoving();
 
-            EnemyDamageSource damageSource = GetComponent<EnemyDamageSource>();
-            damageSource.Init(damageCount);
+            _enemyDamageSource.Init(damageCount);
 
             _lookAtRotator = GetComponent<LookAtRotator>();
             _lookAtRotator.Init(_player.transform);
@@ -61,6 +66,8 @@ namespace Asteroids
 
         private void OnDestroy()
         {
+            _enemyDamageSource.Damaged -= OnDamaged;
+
             if (_enemyLife != null)
             {
                 _enemyLife.Died -= OnDied;
@@ -79,6 +86,12 @@ namespace Asteroids
         {
             _lookAtRotator.Rotate();
             _directionalMover.Move();
+        }
+
+        private void OnDamaged()
+        {
+            _enemyRegistry.UnregisterEnemy(this);
+            Kill();
         }
 
         private void OnDied()

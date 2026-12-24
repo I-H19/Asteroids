@@ -25,6 +25,13 @@ namespace Asteroids
             AliveCount++;
         }
 
+        public void UnregisterEnemy(IEnemy enemy)
+        {
+            enemy.Killed -= OnEnemyKilled;
+            _aliveEnemies.Remove(enemy);
+            AliveCount--;
+        }
+
         public void Restart()
         {
             foreach (IEnemy enemy in _aliveEnemies)
@@ -55,10 +62,7 @@ namespace Asteroids
 
         private void OnEnemyKilled(IEnemy enemy)
         {
-            AliveCount--;
-            _aliveEnemies.Remove(enemy);
-
-            enemy.Killed -= OnEnemyKilled;
+            UnregisterEnemy(enemy);
             enemy.Kill();
 
             EnemyKilled?.Invoke();

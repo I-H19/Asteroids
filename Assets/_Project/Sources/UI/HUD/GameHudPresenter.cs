@@ -4,32 +4,27 @@ using VContainer;
 
 namespace Asteroids
 {
-    public class GamePresenter : IDisposable, ISceneLateTickable
+    public class GameHudPresenter : IDisposable, ISceneLateTickable
     {
         private GameModel _gameModel;
+        private PlayerStats _playerStats;
         private PlayerHudView _playerHudView;
         private ScoreView _scoreView;
-        private GameOverView _gameOverView;
         private bool _isScoreDirty = true;
         private bool _isStatsDirty = true;
         private readonly StringBuilder _hudBuilder = new();
-        private PlayerStats _playerStats;
-        private GameRestarter _gameRestarter;
-        
 
         [Inject]
-        public void Construct(
-            GameModel gameModel,
-            GameView gameView,
-            PlayerStats playerStats,
-            GameRestarter gameRestarter)
+        public void Construct(GameModel gameModel, GameView gameView, PlayerStats playerStats)
         {
-            _playerStats = playerStats;
             _gameModel = gameModel;
+            _playerStats = playerStats;
             _playerHudView = gameView.PlayerHudView;
             _scoreView = gameView.ScoreView;
-            _gameOverView = gameView.GameOverView;
-            _gameRestarter = gameRestarter;    
+        }
+
+        public void Init()
+        {
             Subscribe();
         }
 
@@ -64,28 +59,14 @@ namespace Asteroids
 
         private void Subscribe()
         {
-            _gameRestarter.Restarted += DeactivateRestartPanel;
             _gameModel.ScoreChanged += OnScoreChanged;
             _gameModel.StatsChanged += OnStatsChanged;
-
-            _gameModel.GameFinished += OnGameFinished;
-            _gameOverView.RestartButtonClicked += OnRestartButtonClicked;
         }
 
         private void Unsubscribe()
         {
-            _gameRestarter.Restarted -= DeactivateRestartPanel;
-
             _gameModel.ScoreChanged -= OnScoreChanged;
             _gameModel.StatsChanged -= OnStatsChanged;
-
-            _gameModel.GameFinished -= OnGameFinished;
-            _gameOverView.RestartButtonClicked -= OnRestartButtonClicked;
-        }
-
-        private void OnRestartButtonClicked()
-        {
-            _gameRestarter.Restart();
         }
 
         private void OnScoreChanged()
@@ -96,19 +77,6 @@ namespace Asteroids
         private void OnStatsChanged()
         {
             _isStatsDirty = true;
-        }
-
-        private void OnGameFinished()
-        {
-            _gameOverView.ChangeRecordScore(_gameModel.BestScore);
-            _gameOverView.ChangePlayedGamesCount(_gameModel.PlayedGamesCount);
-
-            _gameOverView.SetRestartPanelEnabled(true);
-        }
-
-        private void DeactivateRestartPanel()
-        {
-            _gameOverView.SetRestartPanelEnabled(false);
         }
     }
 }

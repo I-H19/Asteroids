@@ -18,6 +18,8 @@ namespace Asteroids
         private UfoFactory _ufoFactory;
 
         private GameAnalyticsTracker _gameAnalyticsTracker;
+        private GameHudPresenter _gameHudPresenter;
+        private GameOverPresenter _gameOverPresenter;
 
         [Inject]
         public void Construct(
@@ -29,7 +31,9 @@ namespace Asteroids
             SpawnOptionsTable spawnOptionsTable,
             AsteroidFactory asteroidFactory,
             EnemySpawnerSettings enemySpawnerSettings,
-            GameAnalyticsTracker gameAnalyticsTracker)
+            GameAnalyticsTracker gameAnalyticsTracker,
+            GameHudPresenter gameHudPresenter,
+            GameOverPresenter gameOverPresenter)
         {
             _player = player;
             _playerKeyboardController = playerKeyboardController;
@@ -43,10 +47,15 @@ namespace Asteroids
             _enemySpawnerSettings = enemySpawnerSettings;
 
             _gameAnalyticsTracker = gameAnalyticsTracker;
+            _gameHudPresenter = gameHudPresenter;
+            _gameOverPresenter = gameOverPresenter;
         }
 
         public void Initialize()
         {
+            _gameHudPresenter.Init();
+            _gameOverPresenter.Init();
+
             InitializePlayer();
 
             _playerStatsBridge.Init();
