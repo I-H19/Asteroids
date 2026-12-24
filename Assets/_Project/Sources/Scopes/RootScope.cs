@@ -1,3 +1,4 @@
+using Unity.Services.LevelPlay;
 using VContainer;
 using VContainer.Unity;
 
@@ -11,6 +12,14 @@ namespace Asteroids
             builder.Register<LocalAddressableLoader>(Lifetime.Singleton).As<IAssetLoader>();
             builder.Register<FirebaseAnalyticsSender>(Lifetime.Singleton).As<IAnalyticsSender>();
             RegisterAssetProviders(builder);
+            RegisterAdvertisement(builder);
+        }
+
+        private static void RegisterAdvertisement(IContainerBuilder builder)
+        {
+            builder.Register<ActualAdsPlatformIdProvider>(Lifetime.Singleton);
+            
+            builder.Register<UnityAdsAdvertisementProvider>(Lifetime.Singleton).As<IAdvertisementProvider>();
         }
 
         private static void RegisterAssetProviders(IContainerBuilder builder)
