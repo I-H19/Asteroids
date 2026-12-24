@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using VContainer;
 
@@ -7,8 +6,10 @@ namespace Asteroids
 {
     public class GamePause : IDisposable
     {
-        private IEnumerable _pausables;
+        private IEnumerable<IPausable> _pausables;
         private GameRestarter _gameRestarter;
+
+        public bool IsPaused { get; private set; }
 
         [Inject]
         public void Construct(IEnumerable<IPausable> pausables, GameRestarter gameRestarter)
@@ -22,6 +23,8 @@ namespace Asteroids
 
         public void SetPause(bool pause)
         {
+            IsPaused = pause;
+
             if (pause)
             {
                 foreach (IPausable pausable in _pausables)
