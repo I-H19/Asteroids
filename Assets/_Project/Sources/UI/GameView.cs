@@ -11,6 +11,9 @@ namespace Asteroids
         public ScoreView ScoreView { get; private set; }
 
         [field: SerializeField]
-        public GameOverView GameOverView { get; private set; }
+        public RestartPanelView RestartPanelView { get; private set; }
+        
+        [field: SerializeField]
+        public ContinueAdOfferView ContinueAdOfferView { get; private set; }
     }
 }
