@@ -1,4 +1,3 @@
-using Unity.Services.LevelPlay;
 using VContainer;
 using VContainer.Unity;
 
@@ -18,7 +17,7 @@ namespace Asteroids
         private static void RegisterAdvertisement(IContainerBuilder builder)
         {
             builder.Register<ActualAdsPlatformIdProvider>(Lifetime.Singleton);
-            
+
             builder.Register<UnityAdsAdvertisementProvider>(Lifetime.Singleton).As<IAdvertisementProvider>();
         }
 

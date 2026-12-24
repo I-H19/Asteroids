@@ -12,7 +12,7 @@ namespace Asteroids
 
         [field: SerializeField]
         public RestartPanelView RestartPanelView { get; private set; }
-        
+
         [field: SerializeField]
         public ContinueAdOfferView ContinueAdOfferView { get; private set; }
     }

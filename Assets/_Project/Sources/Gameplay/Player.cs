@@ -126,17 +126,17 @@ namespace Asteroids
             PlayerLaser.ResetParameters();
         }
 
-        public void RestoreHealth()
-        {
-            _life.RestoreHealth();
-        }
-
         public void FixedTick()
         {
             _inertialMover.Move();
             _directionalRotator.Rotate();
             _playerTeleporter.FixedTick();
             PlayerLaser.FixedTick();
+        }
+
+        public void RestoreHealth()
+        {
+            _life.RestoreHealth();
         }
 
         public void SetAccelerating(bool isAccelerating)

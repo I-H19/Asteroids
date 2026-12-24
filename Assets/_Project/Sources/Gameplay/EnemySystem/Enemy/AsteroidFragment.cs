@@ -8,10 +8,10 @@ namespace Asteroids
     public class AsteroidFragment : MonoBehaviour, IEnemy
     {
         private AsteroidBase _asteroidBase;
-
-        private Asteroid _parentAsteroid;
         private EnemyDamageSource _enemyDamageSource;
         private EnemyRegistry _enemyRegistry;
+
+        private Asteroid _parentAsteroid;
 
         [Inject]
         public void Construct(EnemyRegistry enemyRegistry)

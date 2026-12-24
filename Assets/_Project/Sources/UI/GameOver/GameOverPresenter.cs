@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 using VContainer;
 
 namespace Asteroids
@@ -62,7 +61,7 @@ namespace Asteroids
         private void OnSkipAdButtonClicked()
         {
             _advertisementProvider.TryShowInterstitialAdvertisement();
-            
+
             _continueAdOfferPanelView.SetEnabled(false);
             _restartPanelView.SetEnabled(true);
         }
@@ -70,7 +69,7 @@ namespace Asteroids
         private void OnContinueWithAdButtonClicked()
         {
             _advertisementProvider.TryShowRewardedAdvertisement();
-            
+
             _continueAdOfferPanelView.SetEnabled(false);
             _restartPanelView.SetEnabled(true);
         }

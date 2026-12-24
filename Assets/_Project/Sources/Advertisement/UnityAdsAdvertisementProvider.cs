@@ -7,11 +7,10 @@ namespace Asteroids
 {
     public class UnityAdsAdvertisementProvider : IAdvertisementProvider, IDisposable
     {
-        public event Action RewardEarned;
-
         private bool _isInitialized;
         private LevelPlayRewardedAd _rewardedAd;
         private LevelPlayInterstitialAd _interstitialAd;
+        public event Action RewardEarned;
 
         [Inject]
         private void Construct(ActualAdsPlatformIdProvider appIdProvider)
@@ -20,29 +19,6 @@ namespace Asteroids
             LevelPlay.OnInitSuccess += OnInitSuccess;
 
             LevelPlay.Init(appIdProvider.GetAppId());
-        }
-
-        private void OnInitSuccess(LevelPlayConfiguration configuration)
-        {
-            _rewardedAd = new(LevelPlayAdUnitIds.REWARDED);
-            _interstitialAd = new(LevelPlayAdUnitIds.INTERSTITIAL);
-
-            _rewardedAd.OnAdLoadFailed += OnRewardedLoadFailed;
-            _interstitialAd.OnAdLoadFailed += OnInterstitialLoadFailed;
-            _rewardedAd.OnAdRewarded += OnAdRewarded;
-
-            _isInitialized = true;
-            LoadAdvertisement();
-        }
-
-        private void OnAdRewarded(LevelPlayAdInfo adInfo, LevelPlayReward reward)
-        {
-            RewardEarned?.Invoke();
-        }
-
-        private void OnInitFailed(LevelPlayInitError error)
-        {
-            Debug.LogError($"LEVEL PLAY ERR: Code: {error.ErrorCode}: Message: {error.ErrorMessage}");
         }
 
 
@@ -62,17 +38,6 @@ namespace Asteroids
             {
                 _interstitialAd.LoadAd();
             }
-        }
-
-
-        private void OnRewardedLoadFailed(LevelPlayAdError error)
-        {
-            Debug.LogWarning($"LevelPlay Rewarded load failed: {error.ErrorCode}: {error.ErrorMessage}");
-        }
-
-        private void OnInterstitialLoadFailed(LevelPlayAdError error)
-        {
-            Debug.LogWarning($"LevelPlay Interstitial load failed: {error.ErrorCode}: {error.ErrorMessage}");
         }
 
         public void TryShowRewardedAdvertisement()
@@ -108,6 +73,40 @@ namespace Asteroids
 
             LevelPlay.OnInitFailed -= OnInitFailed;
             LevelPlay.OnInitSuccess -= OnInitSuccess;
+        }
+
+        private void OnInitSuccess(LevelPlayConfiguration configuration)
+        {
+            _rewardedAd = new(LevelPlayAdUnitIds.REWARDED);
+            _interstitialAd = new(LevelPlayAdUnitIds.INTERSTITIAL);
+
+            _rewardedAd.OnAdLoadFailed += OnRewardedLoadFailed;
+            _interstitialAd.OnAdLoadFailed += OnInterstitialLoadFailed;
+            _rewardedAd.OnAdRewarded += OnAdRewarded;
+
+            _isInitialized = true;
+            LoadAdvertisement();
+        }
+
+        private void OnAdRewarded(LevelPlayAdInfo adInfo, LevelPlayReward reward)
+        {
+            RewardEarned?.Invoke();
+        }
+
+        private void OnInitFailed(LevelPlayInitError error)
+        {
+            Debug.LogError($"LEVEL PLAY ERR: Code: {error.ErrorCode}: Message: {error.ErrorMessage}");
+        }
+
+
+        private void OnRewardedLoadFailed(LevelPlayAdError error)
+        {
+            Debug.LogWarning($"LevelPlay Rewarded load failed: {error.ErrorCode}: {error.ErrorMessage}");
+        }
+
+        private void OnInterstitialLoadFailed(LevelPlayAdError error)
+        {
+            Debug.LogWarning($"LevelPlay Interstitial load failed: {error.ErrorCode}: {error.ErrorMessage}");
         }
     }
 }

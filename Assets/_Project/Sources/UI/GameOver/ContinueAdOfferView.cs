@@ -8,16 +8,16 @@ namespace Asteroids
     {
         [field: SerializeField]
         public Image GameOverWithAdsPanel { get; private set; }
-        
+
         [field: SerializeField]
         public Button SkipAdButton { get; private set; }
-        
+
         [field: SerializeField]
         public Button ContinueWithAdButton { get; private set; }
-        
+
         public event Action ContinueWithAdButtonClicked;
         public event Action SkipAdButtonClicked;
-        
+
 
         private void OnEnable()
         {
@@ -35,7 +35,7 @@ namespace Asteroids
         {
             GameOverWithAdsPanel.gameObject.SetActive(panelEnabled);
         }
-        
+
         private void OnContinueButtonClicked()
         {
             ContinueWithAdButtonClicked?.Invoke();

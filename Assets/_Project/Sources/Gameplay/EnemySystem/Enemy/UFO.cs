@@ -15,8 +15,8 @@ namespace Asteroids
     {
         private DirectionalMover _directionalMover;
         private EnemyCombatSettings _enemyCombatSettings;
-        private EnemyLife _enemyLife;
         private EnemyDamageSource _enemyDamageSource;
+        private EnemyLife _enemyLife;
         private EnemyRegistry _enemyRegistry;
         private LookAtRotator _lookAtRotator;
         private DirectionalMoverSettings _moverSettings;
