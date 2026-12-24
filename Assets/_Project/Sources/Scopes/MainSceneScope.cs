@@ -41,7 +41,8 @@ namespace Asteroids
         {
             builder.RegisterComponentInNewPrefab(prefabProvider.GameViewPrefab, Lifetime.Singleton);
 
-            builder.Register<GamePresenter>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
+            builder.Register<GameHudPresenter>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
+            builder.Register<GameOverPresenter>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<GameModel>(Lifetime.Singleton);
             builder.Register<GameplayEventsBridge>(Lifetime.Singleton);
             builder.Register<PlayerStatsBridge>(Lifetime.Singleton);
@@ -103,6 +104,7 @@ namespace Asteroids
         private static void RegisterGameFlow(IContainerBuilder builder)
         {
             builder.Register<GameRestarter>(Lifetime.Singleton);
+            builder.Register<GameResumer>(Lifetime.Singleton);
             builder.Register<GamePause>(Lifetime.Singleton);
 
             builder.Register<GameFinisher>(Lifetime.Singleton).AsSelf();

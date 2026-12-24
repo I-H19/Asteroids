@@ -118,12 +118,17 @@ namespace Asteroids
 
         public void Restart()
         {
-            _life.RestoreHealth();
+            RestoreHealth();
 
             _rigidbody.position = Vector2.zero;
             _rigidbody.rotation = 0;
 
             PlayerLaser.ResetParameters();
+        }
+
+        public void RestoreHealth()
+        {
+            _life.RestoreHealth();
         }
 
         public void FixedTick()
