@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Asteroids
@@ -6,6 +7,8 @@ namespace Asteroids
     public class EnemyDamageSource : MonoBehaviour
     {
         public float DamageCount { get; private set; }
+
+        public event Action Damaged;
 
         public void Init(float damageCount)
         {
@@ -17,6 +20,7 @@ namespace Asteroids
             if (collision.gameObject.TryGetComponent(out PlayerLife playerLife))
             {
                 Damage(playerLife);
+                Damaged?.Invoke();
             }
         }
 
